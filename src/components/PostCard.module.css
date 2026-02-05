@@ -57,6 +57,15 @@
     margin-bottom: var(--space-2);
 }
 
+.titleLink {
+    text-decoration: none;
+    color: inherit;
+}
+
+.titleLink:hover {
+    text-decoration: underline;
+}
+
 .author {
     font-size: 0.875rem;
     color: var(--text-muted);
