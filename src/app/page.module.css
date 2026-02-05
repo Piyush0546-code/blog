@@ -1,0 +1,46 @@
+.main {
+  padding: var(--space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: var(--space-8);
+  padding: var(--space-8) 0;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.02em;
+  background: linear-gradient(to right, var(--primary), #a855f7, var(--danger));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+
+.empty {
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: var(--space-8);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--card-border);
+}

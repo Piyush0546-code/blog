@@ -1,0 +1,42 @@
+.button {
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    transition: opacity 0.2s, transform 0.1s;
+    width: 100%;
+}
+
+.button:active {
+    transform: translateY(1px);
+}
+
+.button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.secondary {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+}
+
+.secondary:hover {
+    background-color: var(--surface-hover);
+}
+
+.danger {
+    background-color: var(--danger);
+    color: white;
+}

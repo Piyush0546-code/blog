@@ -1,0 +1,112 @@
+.card {
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--card-bg);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Ensure image stays within border radius */
+}
+
+.content {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.imageContainer {
+    width: 100%;
+    height: 300px;
+    /* Increased fixed height for better visibility */
+    overflow: hidden;
+    border-bottom: 1px solid var(--card-border);
+    background-color: #000;
+    /* Dark background to frame the image */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    /* Ensure whole image is visible */
+    display: block;
+}
+
+.card:hover .image {
+    transform: scale(1.02);
+    /* More subtle zoom */
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.author {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.excerpt {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: var(--space-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.footer {
+    margin-top: var(--space-4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.readMore {
+    color: var(--primary);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.hiddenCard {
+    opacity: 0.7;
+    background-color: #f9f9f9;
+    border-style: dashed;
+}
+
+.hideButtonContainer {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+}
+
+.imageSection {
+    width: 100%;
+    margin-bottom: 0;
+}

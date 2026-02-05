@@ -1,0 +1,26 @@
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+    background-color: white;
+    color: #3c4043;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    border: 1px solid var(--card-border);
+    transition: background-color 0.2s;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.button:hover {
+    background-color: #f8f9fa;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--space-2);
+}
