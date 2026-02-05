@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import styles from './ImageGrid.module.css';
 
 interface ImageGridProps {
@@ -10,6 +11,12 @@ interface ImageGridProps {
 
 export default function ImageGrid({ images, title }: ImageGridProps) {
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
 
     // Safety check just in case
     const safeImages = Array.isArray(images) ? images : [];
@@ -35,6 +42,21 @@ export default function ImageGrid({ images, title }: ImageGridProps) {
         e.stopPropagation();
         setLightboxIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : safeImages.length - 1));
     };
+
+    // Render lightbox using portal
+    const lightbox = lightboxIndex !== null ? (
+        <div className={styles.lightbox} onClick={closeLightbox}>
+            <button className={styles.closeBtn} onClick={closeLightbox}>×</button>
+            <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
+                <img src={safeImages[lightboxIndex]} alt={title} className={styles.lightboxImage} />
+                <div className={styles.controls}>
+                    <button onClick={prevImage} className={styles.navBtn}>‹</button>
+                    <span className={styles.counter}>{lightboxIndex + 1} / {count}</span>
+                    <button onClick={nextImage} className={styles.navBtn}>›</button>
+                </div>
+            </div>
+        </div>
+    ) : null;
 
     return (
         <>
@@ -63,19 +85,7 @@ export default function ImageGrid({ images, title }: ImageGridProps) {
                 })}
             </div>
 
-            {lightboxIndex !== null && (
-                <div className={styles.lightbox} onClick={closeLightbox}>
-                    <button className={styles.closeBtn} onClick={closeLightbox}>×</button>
-                    <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
-                        <img src={safeImages[lightboxIndex]} alt={title} className={styles.lightboxImage} />
-                        <div className={styles.controls}>
-                            <button onClick={prevImage} className={styles.navBtn}>‹</button>
-                            <span className={styles.counter}>{lightboxIndex + 1} / {count}</span>
-                            <button onClick={nextImage} className={styles.navBtn}>›</button>
-                        </div>
-                    </div>
-                </div>
-            )}
+            {mounted && lightboxIndex !== null && createPortal(lightbox, document.body)}
         </>
     );
 }
